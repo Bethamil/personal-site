@@ -84,6 +84,15 @@ nav {
 html:has(body.ready) {
   scroll-padding-block: var(--top) var(--bottom);
 }
+/* The homepage scrolls on the viewport or inside the story on touch screens. */
+html:has(body.ready),
+.ready .story {
+  scrollbar-width: none;
+}
+html:has(body.ready)::-webkit-scrollbar,
+.ready .story::-webkit-scrollbar {
+  display: none;
+}
 body.ready {
   background-attachment: fixed;
 }
