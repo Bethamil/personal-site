@@ -1,0 +1,89 @@
+---
+import "@fontsource-variable/dm-sans/index.css";
+import "./index.css";
+import "./theme.css";
+import { SITE_CONFIG } from "./data/site";
+const {
+  title = `${SITE_CONFIG.name} | ${SITE_CONFIG.roleLine}`,
+  description = SITE_CONFIG.description,
+} = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/icon.svg" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#f0e7dc" />
+    <script is:inline>
+      // Resolve the palette before first paint, including on deep links.
+      (() => {
+        let choice;
+        try {
+          choice = localStorage.getItem("bloem.theme");
+        } catch {}
+        const dark =
+          choice === "dark" ||
+          (choice !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.querySelector('meta[name="theme-color"]').content = dark
+          ? "#171615"
+          : "#f0e7dc";
+      })();
+    </script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/" aria-label="bloem.dev home">
+        <img src="/icon.svg" width="32" height="32" alt="" />
+        bloem.dev
+      </a>
+      <nav>
+        <a href="/#about">About</a>
+        <a href="/#work">Work</a>
+        <a href="/work/">Projects</a>
+        <a href="/#contact">Contact</a>
+        <label class="theme-picker" title="Colour scheme">
+          <svg
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <g class="sun">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </g>
+            <path
+              class="moon"
+              d="M20.7 14.3A9 9 0 0 1 9.7 3.3a9 9 0 1 0 11 11Z"
+            />
+          </svg>
+          <select aria-label="Colour scheme" autocomplete="off">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Graphite</option>
+          </select>
+        </label>
+      </nav>
+    </header>
+    <slot />
+    <script>
+      import "./theme";
+    </script>
+  </body>
+</html>

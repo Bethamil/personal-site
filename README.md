@@ -7,9 +7,10 @@ bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000)
+Open [http://localhost:4321](http://localhost:4321)
 
 ```bash
+bun run lint
 bun run build
 bun run preview
 ```

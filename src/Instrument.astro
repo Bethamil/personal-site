@@ -1,0 +1,93 @@
+---
+import "./instrument.css";
+---
+
+<div class="rig">
+  <svg class="cable" viewBox="0 0 500 215" aria-hidden="true">
+    <defs>
+      <linearGradient id="wire" x2=".28" y2="1">
+        <stop stop-color="#f87318" />
+        <stop offset="1" stop-color="#913002" />
+      </linearGradient>
+      <path id="lead" d="M38 205 C38 68 189 128 315 60 S436 0 500 -40" />
+    </defs>
+    <g fill="none">
+      <use href="#lead" stroke="#632000" stroke-width="30" />
+      <use href="#lead" stroke="url(#wire)" stroke-width="27" />
+      <use
+        href="#lead"
+        stroke="#ffb466"
+        stroke-width="11"
+        opacity=".65"
+        transform="translate(-4 -5)"
+      />
+      <use
+        href="#lead"
+        stroke="#431900"
+        stroke-width="29"
+        stroke-dasharray="1 2.4"
+        opacity=".48"
+      />
+    </g>
+  </svg>
+  <div class="plug"></div>
+  <div class="unit" role="group" aria-label="EM–01 story controls">
+    {[1, 2, 3, 4].map((n) => (
+      <i class={"screw s" + n}></i>
+    ))}
+    <button id="screen" aria-label="Pause animation" title="Pause animation">
+      <canvas></canvas>
+      <span></span>
+    </button>
+    <button
+      id="reset"
+      title="Back to introduction"
+      aria-label="Back to introduction"
+    >
+      EM–01
+    </button>
+    <button
+      id="sound"
+      title="Enable click sounds"
+      aria-label="Click sounds"
+      aria-pressed="false"
+    >
+      {[1, 2, 3, 4].map(() => (
+        <i></i>
+      ))}
+    </button>
+    <div class="mode">
+      <div class="labels">
+        <button data-side="0">01–04</button>
+        <button data-side="1">05–08</button>
+      </div>
+      <button
+        id="switch"
+        role="switch"
+        aria-label="Chapters 05 to 08"
+        aria-checked="false"
+      >
+        <span></span>
+      </button>
+    </div>
+    <div class="keys">
+      {[1, 2, 3, 4].map((n) => (
+        <button aria-pressed="false">
+          <span>0{n}</span>
+        </button>
+      ))}
+    </div>
+    <div class="lights">
+      <i></i>
+      <i></i>
+    </div>
+    <button
+      id="dial"
+      title="Turn, scroll or click to change chapters"
+      aria-label="Change chapter"
+    >
+      <span></span>
+    </button>
+  </div>
+  <output class="hint" aria-live="off"></output>
+</div>

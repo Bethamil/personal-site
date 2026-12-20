@@ -1,0 +1,100 @@
+---
+import Layout from "../../Layout.astro";
+import ProjectScreen from "../../ProjectScreen.astro";
+import { catalogue, openSource, sideProjects } from "../../data/projects";
+import { stories } from "../../data/stories";
+import { drupalGit } from "../../data/site";
+import "../../work.css";
+
+const groups = [
+  { id: "open-source", name: "Open source", items: openSource },
+  { id: "side-projects", name: "Side projects", items: sideProjects },
+];
+---
+
+<Layout
+  title="Projects | Emiel Bloem"
+  description="My Drupal modules, AI tools and side projects, including a planning poker CLI and a game where you draw the track."
+>
+  <main class="work">
+    <div class="catalogue-head">
+      <h1>
+        Projects<sup>{catalogue.length}</sup>
+      </h1>
+      <div class="filters" role="group" aria-label="Filter projects" hidden>
+        {["All", "AI", "Drupal", "Apps"].map((label, i) => (
+          <button aria-pressed={i === 0}>{label}</button>
+        ))}
+      </div>
+    </div>
+    {groups.map(({ id, name, items }) => (
+      <section id={id} class="project-group">
+        <h2>{name}</h2>
+        {id === "open-source" ? (
+          <p>
+            Drupal modules I share with the community.{" "}
+            <a href={drupalGit.href}>Drupal Git ↗︎</a>
+          </p>
+        ) : (
+          <p>Tools, games and experiments I’ve built in my own time.</p>
+        )}
+        <div class="shelf">
+          {items.map((p) => (
+            <a
+              href={"/work/" + p.id + "/"}
+              data-kind={p.kind}
+              data-drupal={id === "open-source" ? "yes" : "no"}
+            >
+              <ProjectScreen project={p} number={catalogue.indexOf(p) + 1} />
+              <h3>
+                {p.name}
+                <span>→</span>
+              </h3>
+              <p>{stories[p.id].summary}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+    <a class="back" href="/#projects">
+      ← Back to side projects
+    </a>
+  </main>
+</Layout>
+<script>
+  const filters = document.querySelector<HTMLElement>(".filters")!;
+  const buttons = filters.querySelectorAll("button");
+  const entries = document.querySelectorAll<HTMLElement>(".shelf a");
+  function select(i: number) {
+    buttons.forEach((button, j) =>
+      button.setAttribute("aria-pressed", String(i === j)),
+    );
+    let count = 0;
+    entries.forEach((entry) => {
+      const { kind, drupal } = entry.dataset;
+      entry.hidden = ![
+        true,
+        kind === "ai",
+        drupal === "yes",
+        kind === "product",
+      ][i];
+      if (!entry.hidden) count++;
+    });
+    document
+      .querySelectorAll<HTMLElement>(".project-group")
+      .forEach((group) => {
+        group.hidden = !group.querySelector(".shelf a:not([hidden])");
+      });
+    document.querySelector("sup")!.textContent = String(count);
+  }
+  filters.hidden = false;
+  const kinds = ["all", "ai", "drupal", "apps"];
+  select(Math.max(0, kinds.indexOf(location.hash.slice(1))));
+  buttons.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        select(i);
+        history.replaceState(null, "", i ? "#" + kinds[i] : location.pathname);
+      }),
+  );
+</script>

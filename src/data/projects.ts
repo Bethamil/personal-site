@@ -12,21 +12,6 @@ export type Project = {
   meta?: string;
 };
 
-export const KIND_LABEL: Record<ProjectKind, string> = {
-  ai: "AI system",
-  drupal: "Drupal",
-  product: "Product",
-};
-
-export const PROJECT_FILTERS = [
-  { id: "all", label: "All" },
-  { id: "ai", label: "AI" },
-  { id: "drupal", label: "Drupal" },
-  { id: "product", label: "Build" },
-] as const;
-
-export type ProjectFilter = (typeof PROJECT_FILTERS)[number]["id"];
-
 export const PROJECTS: Project[] = [
   {
     id: "poker",
@@ -148,21 +133,7 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export function isDrupalProject(project: Project) {
-  return project.kind === "drupal" || project.tags.includes("Drupal");
-}
-
-export function projectUrl(project: Project) {
-  return project.live ?? project.repo;
-}
-
-export function filterProjects(filter: ProjectFilter) {
-  if (filter === "all") return PROJECTS;
-  if (filter === "drupal") return PROJECTS.filter(isDrupalProject);
-  return PROJECTS.filter((project) => project.kind === filter);
-}
-
-export function visibleTags(project: Project) {
-  const kindLabel = KIND_LABEL[project.kind];
-  return project.tags.filter((tag) => tag.toLowerCase() !== kindLabel.toLowerCase());
-}
+export const isModule = (project: Project) => project.tags.includes("Drupal");
+export const openSource = PROJECTS.filter(isModule);
+export const sideProjects = PROJECTS.filter((project) => !isModule(project));
+export const catalogue = [...openSource, ...sideProjects];

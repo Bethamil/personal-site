@@ -1,0 +1,67 @@
+---
+import Layout from "../../Layout.astro";
+import ProjectScreen from "../../ProjectScreen.astro";
+import { catalogue, isModule } from "../../data/projects";
+import { stories } from "../../data/stories";
+import "../../work.css";
+export function getStaticPaths() {
+  return catalogue.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, i },
+  }));
+}
+const { project: p, i } = Astro.props;
+const next = catalogue[(i + 1) % catalogue.length];
+const story = stories[p.id];
+---
+
+<Layout title={p.name + " | Emiel Bloem"} description={story.summary}>
+  <main class="work case">
+    <nav class="rail">
+      <a href="/work/">← All projects</a>
+      <span>
+        {isModule(p) ? "Open source" : "Side project"} &nbsp; / &nbsp; {p.year}
+      </span>
+    </nav>
+    <article>
+      <div class="title">
+        <h1>{p.name}</h1>
+        <p>{story.summary}</p>
+      </div>
+      <ProjectScreen project={p} number={i + 1} />
+      <div class="actions">
+        {p.live && (
+          <a href={p.live}>
+            {p.live.includes("drupal.org") ? "Drupal.org" : "Open app"} ↗︎
+          </a>
+        )}
+        {p.repo && <a href={p.repo}>Source code ↗︎</a>}
+      </div>
+    </article>
+    <section class="explain">
+      <div>
+        <h2>How it works</h2>
+        <ul>
+          {p.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="steps">
+        {story.steps.map(([name, detail], k) => (
+          <details name="step" open={k === 0}>
+            <summary>
+              <small>0{k + 1}</small>
+              {name}
+            </summary>
+            <p>{detail}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+    <a class="following" href={"/work/" + next.id + "/"}>
+      <span>Next project</span>
+      <strong>{next.name} →</strong>
+    </a>
+  </main>
+</Layout>

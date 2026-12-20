@@ -1,0 +1,162 @@
+---
+import type { Project } from "./data/projects";
+const { project: p, number } = Astro.props as {
+  project: Project;
+  number: number;
+};
+const series = (n: number) => Array.from({ length: n }, (_, i) => i);
+const waves = (n: number) =>
+  series(n).map((i) =>
+    series(81)
+      .map((j) => {
+        const x = j * 8;
+        const y =
+          160 +
+          Math.sin(j * 0.12 + i * 0.055) * Math.sin(j * 0.047) * 92 +
+          (i - n / 2) * 3.2;
+        return x + "," + Math.round(y);
+      })
+      .join(" "),
+  );
+---
+
+<div class="scope" aria-hidden="true">
+  <div class="glass">
+    <svg
+      viewBox="0 0 640 320"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+    >
+      <g class="trace">
+        {p.id === "ai-rag-api" &&
+          series(25).map((i) => (
+            <path
+              d={`M${130 + i * 1.6} ${136 + i * 4.4} l172 -88 206 57 -172 88 Z`}
+              fill="#180e06"
+              stroke-width="1.6"
+            />
+          ))}
+        {p.id === "poker" &&
+          [-36, -18, 0, 18, 36].map((deg, i) => (
+            <g transform={`rotate(${deg} 320 380)`}>
+              <rect
+                x="260"
+                y="52"
+                width="120"
+                height="174"
+                rx="9"
+                fill="#180e06"
+              />
+              <rect x="267" y="59" width="106" height="160" rx="6" />
+              <text
+                x="275"
+                y="90"
+                fill="currentColor"
+                stroke="none"
+                font-size="25"
+              >
+                {[1, 2, 3, 5, 8][i]}
+              </text>
+              <path
+                d="M320 108 L344 140 320 172 296 140Z"
+                fill="currentColor"
+              />
+            </g>
+          ))}
+        {p.id === "llm-playground" &&
+          waves(25).map((points) => (
+            <polyline points={points} stroke-width="1.4" />
+          ))}
+        {p.id === "ai-ckeditor-cefr" && (
+          <g>
+            <text
+              x="112"
+              y="218"
+              stroke-width="2.4"
+              font-size="168"
+              font-weight="650"
+              letter-spacing="-8"
+            >
+              Aa
+            </text>
+            {series(9).map((i) => (
+              <path
+                d={`M350 ${96 + i * 16}h${[145, 178, 132, 165, 108, 165, 182, 155, 87][i]}`}
+                stroke-width="5"
+              />
+            ))}
+          </g>
+        )}
+        {p.id === "forkai" && (
+          <g>
+            {series(15).map((i) => (
+              <ellipse
+                cx="320"
+                cy={194 + i * 4}
+                rx={157 - i * i * 0.36}
+                ry={31 - i * 0.9}
+              />
+            ))}
+            {[255, 320, 385].map((x) => (
+              <path d={`M${x} 143q-30 -23 0 -49t0 -46`} stroke-width="5" />
+            ))}
+          </g>
+        )}
+        {p.id === "nonce-generator" &&
+          series(22).map((i) => (
+            <path
+              d="M320 40L442 87Q437 220 320 283Q203 220 198 87Z"
+              transform={`translate(320 160) scale(${1 - i * 0.039}) translate(-320 -160)`}
+            />
+          ))}
+        {p.id === "mattermost-logger" &&
+          series(65).map((i) => {
+            const h =
+              10 + Math.abs(Math.sin(i * 0.48) * Math.cos(i * 0.13)) * 100;
+            return (
+              <path d={`M${64 + i * 8} ${160 - h}v${2 * h}`} stroke-width="4" />
+            );
+          })}
+        {p.id === "next-custom-tags" &&
+          series(16).map((i) => (
+            <rect
+              x="235"
+              y="75"
+              width="170"
+              height="170"
+              rx="12"
+              transform={`rotate(${i * 5.625} 320 160)`}
+            />
+          ))}
+        {p.id === "sketchrider" && (
+          <g>
+            {series(18).map((i) => (
+              <path
+                transform={`translate(0 ${i * 4})`}
+                d="M-5 72C140 84 134 285 310 160S513 24 650 194"
+              />
+            ))}
+            <circle cx="301" cy="142" r="13" fill="currentColor" />
+          </g>
+        )}
+        {p.id === "tinyspark" &&
+          series(16).map((i) => (
+            <ellipse
+              cx="320"
+              cy="160"
+              rx="46"
+              ry="122"
+              transform={`rotate(${i * 11.25} 320 160)`}
+            />
+          ))}
+      </g>
+    </svg>
+    <span>EM–{String(number).padStart(2, "0")}</span>
+    <span>{p.year}</span>
+    <b>+</b>
+    <b>+</b>
+  </div>
+</div>

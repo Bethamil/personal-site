@@ -1,0 +1,213 @@
+---
+import Layout from "../Layout.astro";
+import Instrument from "../Instrument.astro";
+import { stories } from "../data/stories";
+import { sideProjects } from "../data/projects";
+import { SITE_CONFIG, SOCIAL, drupalGit } from "../data/site";
+---
+
+<Layout>
+  <main class="studio">
+    <div class="story">
+      <section id="home" data-name="Introduction">
+        <h1>
+          {SITE_CONFIG.name}
+          <span>{SITE_CONFIG.roleLine}</span>
+        </h1>
+        <p>{SITE_CONFIG.subtitle}</p>
+        <a class="more" href="#about">
+          About me ↓
+        </a>
+      </section>
+      <section id="about" data-name="About me">
+        <h2>About me</h2>
+        <p>
+          I’m Emiel, a full-stack engineer from Assen in the Netherlands. By the
+          third time I do something by hand, I’m usually halfway through writing
+          a script for it.
+        </p>
+        <p>
+          I’d rather build three rough prototypes than spend a week in meetings
+          about an idea. Give someone a working version and you’ll soon find out
+          whether it’s useful.
+        </p>
+        <a class="more" href="#work">
+          What I do at work ↓
+        </a>
+      </section>
+      <section id="work" data-name="My work">
+        <h2>My work</h2>
+        <p>
+          I build large-scale Drupal sites for the Dutch government. I work on
+          the AI features people use on those sites and the infrastructure that
+          runs them.
+        </p>
+        <p>
+          I choose the language and embedding models, the platform we host them
+          on and the software that runs them. I also make sure our teams can
+          access those models securely.
+        </p>
+        <p>
+          When several teams need the same thing, I build a component they can
+          reuse across sites.
+        </p>
+        <a class="more" href="#process">
+          How I work ↓
+        </a>
+      </section>
+      <section id="process" data-name="My workflow">
+        <h2>Building with AI</h2>
+        <p>
+          I use coding agents every day. I’ll sketch out an API, try a few
+          implementations and review the diff. If I think a change makes
+          something faster, I measure it.
+        </p>
+        <p>
+          If I’ve got two ideas for solving a problem, I’d rather try both.
+          AI helps me build each version quickly enough to compare them in
+          practice.
+        </p>
+        <a href="#products" class="more">
+          What I build ↓
+        </a>
+      </section>
+      <section id="products" data-name="AI apps">
+        <h2>Building AI apps</h2>
+        <p>
+          I show colleagues how I use AI in my day-to-day work and help them try
+          it on their own sites. I usually bring a working demo.
+        </p>
+        <p>
+          For example, I built a Drupal module that lets editors select a
+          paragraph in CKEditor, pick a reading level and review a rewrite
+          without leaving the page.
+        </p>
+        <p>
+          I also built an API that answers questions about a Drupal site. It
+          links back to the pages it used so you can check the answer.
+        </p>
+        <a class="more" href="/work/ai-rag-api/">
+          Inside my RAG API →
+        </a>
+      </section>
+      <section id="open" data-name="Open source">
+        <h2>Open source</h2>
+        <p>
+          I like sharing the bits that took me a while to figure out. Sometimes
+          that’s a quick walkthrough for a colleague. Sometimes it’s a Drupal
+          module anyone can install.
+        </p>
+        <p>
+          One of mine sends Drupal logs to Mattermost. Another tells Next.js
+          which pages to refresh when an editor changes something in Drupal.
+        </p>
+        <div class="module-links">
+          <a class="more" href="/work/#open-source">
+            Drupal modules →
+          </a>
+          <a class="more" href={drupalGit.href}>
+            {drupalGit.label} ↗︎
+          </a>
+        </div>
+      </section>
+      <section id="projects" data-name="Side projects">
+        <h2>Side projects</h2>
+        <p>
+          A few things I’ve built in my own time, usually because I wanted to
+          use them or was curious whether I could make them work.
+        </p>
+        {sideProjects.slice(0, 3).map((p) => (
+          <a class="project" href={"/work/" + p.id + "/"}>
+            <div>
+              {p.name}
+              <small>{stories[p.id].summary}</small>
+            </div>
+            <span>→</span>
+          </a>
+        ))}
+        <a class="more" href="/work/#side-projects">
+          All side projects →
+        </a>
+      </section>
+      <section id="contact" data-name="Contact">
+        <h2>Get in touch</h2>
+        <p>
+          The easiest way to reach me is on LinkedIn. Using one of my Drupal
+          modules? I’d be curious to hear what you’ve built with it.
+        </p>
+        {SOCIAL.map(({ label, href }) => (
+          <a class="project" href={href}>
+            {label}
+            <span>↗︎</span>
+          </a>
+        ))}
+      </section>
+    </div>
+    <div class="console" id="instrument">
+      <Instrument />
+    </div>
+    <nav class="transport" aria-label="Story navigation">
+      <button class="step-key" id="prev" aria-label="Previous chapter">
+        <svg
+          aria-hidden="true"
+          width="30"
+          height="26"
+          viewBox="0 0 30 26"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 13h24M17 3l10 10-10 10" />
+        </svg>
+      </button>
+      <div class="chapter-label">
+        <span id="number">01</span>
+        <span id="chapter" aria-live="polite">
+          Introduction
+        </span>
+        <button
+          id="panel-toggle"
+          aria-controls="instrument"
+          aria-expanded="true"
+          aria-label="Hide instrument"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M3 10l5-5 5 5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+      <div class="meter">
+        {Array.from({ length: 8 }, (_, i) => (
+          <button aria-label={"Chapter " + (i + 1)}></button>
+        ))}
+      </div>
+      <button class="step-key" id="next" aria-label="Next chapter">
+        <svg
+          aria-hidden="true"
+          width="30"
+          height="26"
+          viewBox="0 0 30 26"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 13h24M17 3l10 10-10 10" />
+        </svg>
+      </button>
+    </nav>
+  </main>
+  <script>
+    import "../studio";
+  </script>
+</Layout>

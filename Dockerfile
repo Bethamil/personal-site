@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1
 
 # Stage 1: Build the application
-FROM oven/bun:1 AS builder
+FROM oven/bun:1 AS bun
+FROM node:24-slim AS builder
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 
 # Copy package files
